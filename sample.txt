@@ -1,0 +1,19 @@
+import socket
+s=socket.socket()
+s.bind('localhost',1234)
+s.listen(1)
+print(" server waiting....)
+c,addr=s.accept()
+print("client...")
+while True:
+    msg=c.recv(1024).decode()
+    print("message",msg)
+    if msg=="PONG":
+        c.send("PONG".encode())
+    elif msg=="exit":
+        break
+    else:
+        reply=input("enter")
+        c.send(reply.encode())
+c.encode()
+s.encode()
